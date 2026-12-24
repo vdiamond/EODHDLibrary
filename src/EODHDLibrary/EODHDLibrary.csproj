@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>EODHDLibrary</RootNamespace>
+    <AssemblyName>EODHDLibrary</AssemblyName>
+    <Version>2.0.0</Version>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <Description>Lightweight .NET 10 client for the EODHD REST API.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="EODHDLibrary.Tests" />
+  </ItemGroup>
+
+</Project>
