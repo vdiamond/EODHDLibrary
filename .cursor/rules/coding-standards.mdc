@@ -1,0 +1,31 @@
+---
+description: C# / .NET coding standards for all code in this repository
+alwaysApply: true
+---
+# C# rules
+Apply to new code and to any type you edit. Leave untouched types alone.
+- BCL and `Microsoft.Extensions` packages already referenced. Add a NuGet package only when asked.
+- `sealed` unless a type must be inherited.
+- Braces on every `if`, `else`, `for`, `foreach`, `while`, `do`, `switch`, `try`, `catch`, and `finally`.
+- No `goto`.
+- Member order: constructors, public members, `#region protected`, `#region private`. Omit an empty region. Private fields live in the private region.
+- `///` on every public type and member.
+- Comments explain why.
+- Public collections are `IReadOnlyList<T>` or `IReadOnlyCollection<T>` when the caller must not mutate them.
+- I/O is async. Take a `CancellationToken` and pass it on. No `.Result` or `.Wait()`. `ConfigureAwait(false)` in library code.
+- Do not catch an exception and discard it.
+- Boolean properties start with `Is`, `Has`, `Can`, or `Should`.
+```csharp
+public sealed class MyClass
+{
+    public MyClass(int count)
+    {
+        _count = count;
+    }
+    /// <summary>Gets the current count.</summary>
+    public int Count => _count;
+    #region private
+    private readonly int _count;
+    #endregion
+}
+```
