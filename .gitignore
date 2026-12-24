@@ -1,0 +1,28 @@
+## Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+
+## User-specific
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## IDE
+.vs/
+.idea/
+*.swp
+
+## Secrets and local data
+App_Data/
+*.pfx
+.env
+.env.*
+
+## Test results
+TestResults/
+coverage*.json
+coverage*.xml
